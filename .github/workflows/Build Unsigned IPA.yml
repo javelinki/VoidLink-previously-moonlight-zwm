@@ -8,23 +8,25 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
         with:
+          repository: The-Fried-Fish/VoidLink-previously-moonlight-zwm
+          ref: Integration
           submodules: recursive
 
       - name: Build Xcode Project
         run: |
-          xcodebuild -project Moonlight.xcodeproj \
-            -scheme Moonlight \
+          xcodebuild -project VoidLink.xcodeproj \
+            -scheme VoidLink \
             -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
+            -destination 'generic/platform=iOS' \
+            archive -archivePath build/VoidLink.xcarchive \
+            CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          cp -r build/VoidLink.xcarchive/Products/Applications/*.app Payload/
           zip -r VoidLink-Unsigned.ipa Payload
 
       - name: Upload IPA Artifact
