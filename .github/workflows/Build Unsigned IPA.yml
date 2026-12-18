@@ -6,9 +6,8 @@ jobs:
     runs-on: macos-15-intel
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
-          ref: Integration
           submodules: recursive
 
       - name: Build Xcode Project
@@ -29,7 +28,7 @@ jobs:
           zip -r VoidLink-Unsigned.ipa Payload
 
       - name: Upload IPA Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: VoidLink-Unsigned-IPA
           path: VoidLink-Unsigned.ipa
